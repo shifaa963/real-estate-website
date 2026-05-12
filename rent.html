@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Properties</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            background-color: #0a1a3c;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #4da3ff;
+            transform: translateY(-3px);
+        }
+
+        .page-header {
+            background-color: #0f2454;
+            color: white;
+            padding: 80px 50px;
+            text-align: center;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin: 0;
+        }
+
+        .search-bar {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            width: 60%;
+            max-width: 450px;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            padding: 12px 20px;
+            background-color: #4da3ff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: #1e7ed6;
+            transform: scale(1.05);
+        }
+
+        .properties {
+            padding: 60px 50px;
+            text-align: center;
+            animation: fadeIn 1.4s ease-in-out;
+        }
+
+        .properties h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #0a1a3c;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filters select {
+            padding: 12px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .sort-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .sort-box select {
+            padding: 12px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: white;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: 0.3s;
+            animation: fadeIn 1.6s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .card-content h3 {
+            margin: 0 0 10px;
+            color: #0a1a3c;
+        }
+
+        .card-content p {
+            margin: 0 0 15px;
+            color: #555;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #1e7ed6;
+        }
+
+        footer {
+            background-color: #0a1a3c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            animation: fadeIn 1.8s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 10px;
+                display: inline-block;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .search-bar input {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>RealEstatePro</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="buy.html">Buy</a>
+            <a href="rent.html">Rent</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>Find Your Rental Home</h1>
+        <p>Affordable rentals in great neighborhoods</p>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search by city, address, or keyword">
+            <button>Search</button>
+        </div>
+    </section>
+
+    <section class="properties">
+        <h2>Rental Listings</h2>
+
+        <div class="filters">
+            <select id="typeFilter">
+                <option value="">All Types</option>
+                <option value="apartment">Apartment</option>
+                <option value="studio">Studio</option>
+                <option value="townhouse">Townhouse</option>
+                <option value="condo">Condo</option>
+            </select>
+
+            <select id="bedFilter">
+                <option value="">Any Beds</option>
+                <option value="1">1+ Beds</option>
+                <option value="2">2+ Beds</option>
+                <option value="3">3+ Beds</option>
+                <option value="4">4+ Beds</option>
+            </select>
+
+            <select id="priceFilter">
+                <option value="">Any Price</option>
+                <option value="1500">Under $1,500</option>
+                <option value="2500">Under $2,500</option>
+                <option value="3500">Under $3,500</option>
+                <option value="4500">Under $4,500</option>
+            </select>
+        </div>
+
+        <div class="sort-box">
+            <select id="sortFilter">
+                <option value="">Sort By</option>
+                <option value="priceLow">Price: Low to High</option>
+                <option value="priceHigh">Price: High to Low</option>
+                <option value="bedsHigh">Bedrooms: Most to Least</option>
+                <option value="bedsLow">Bedrooms: Least to Most</option>
+            </select>
+        </div>
+
+        <div class="card-container">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80">
+                <div class="card-content">
+                    <h3>Modern Loft</h3>
+                    <p>1 Bed • 1 Bath • 750 sqft • Apartment</p>
+                    <p class="price">$1,800 / month</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=800&q=80">
+                <div class="card-content">
+                    <h3>City Apartment</h3>
+                    <p>2 Beds • 1 Bath • 900 sqft • Apartment</p>
+                    <p class="price">$2,200 / month</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=800&q=80">
+                <div class="card-content">
+                    <h3>Townhouse Rental</h3>
+                    <p>3 Beds • 2 Baths • 1500 sqft • Townhouse</p>
+                    <p class="price">$2,900 / month</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=800&q=80">
+                <div class="card-content">
+                    <h3>Suburban Home</h3>
+                    <p>3 Beds • 2 Baths • 1800 sqft • House</p>
+                    <p class="price">$3,200 / month</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80">
+                <div class="card-content">
+                    <h3>Studio Apartment</h3>
+                    <p>1 Bed • 1 Bath • 500 sqft • Studio</p>
+                    <p class="price">$1,400 / month</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1527030280862-64139fba04ca?auto=format&fit=crop&w=800&q=80">
+                <div class="card-content">
+                    <h3>Luxury High-Rise</h3>
+                    <p>2 Beds • 2 Baths • 1300 sqft • Condo</p>
+                    <p class="price">$3,800 / month</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 RealEstatePro. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const searchInput = document.querySelector('.search-bar input');
+        const cardsContainer = document.querySelector('.card-container');
+        const cards = Array.from(document.querySelectorAll('.card'));
+
+        const typeFilter = document.getElementById('typeFilter');
+        const bedFilter = document.getElementById('bedFilter');
+        const priceFilter = document.getElementById('priceFilter');
+        const sortFilter = document.getElementById('sortFilter');
+
+        function extractData(card) {
+            const text = card.innerText.toLowerCase();
+
+            const bedsMatch = text.match(/(\d+)\s*beds?/);
+            const priceMatch = text.match(/\$([\d,]+)/);
+
+            return {
+                beds: bedsMatch ? parseInt(bedsMatch[1]) : 0,
+                price: priceMatch ? parseInt(priceMatch[1].replace(/,/g, '')) : 0,
+                text
+            };
+        }
+
+        function filterCards() {
+            const query = searchInput.value.toLowerCase().trim();
+            const typeValue = typeFilter.value.toLowerCase();
+            const bedValue = bedFilter.value;
+            const priceValue = priceFilter.value;
+
+            cards.forEach(card => {
+                const data = extractData(card);
+                let visible = true;
+
+                if (query && !data.text.includes(query)) visible = false;
+                if (typeValue && !data.text.includes(typeValue)) visible = false;
+                if (bedValue && data.beds < parseInt(bedValue)) visible = false;
+                if (priceValue && data.price > parseInt(priceValue)) visible = false;
+
+                card.style.display = visible ? "block" : "none";
+            });
+
+            sortCards();
+        }
+
+        function sortCards() {
+            const value = sortFilter.value;
+            let sorted = [...cards];
+
+            if (value === "priceLow") {
+                sorted.sort((a, b) => extractData(a).price - extractData(b).price);
+            }
+            if (value === "priceHigh") {
+                sorted.sort((a, b) => extractData(b).price - extractData(a).price);
+            }
+            if (value === "bedsHigh") {
+                sorted.sort((a, b) => extractData(b).beds - extractData(a).beds);
+            }
+            if (value === "bedsLow") {
+                sorted.sort((a, b) => extractData(a).beds - extractData(b).beds);
+            }
+
+            sorted.forEach(card => cardsContainer.appendChild(card));
+        }
+
+        searchInput.addEventListener('input', filterCards);
+        typeFilter.addEventListener('change', filterCards);
+        bedFilter.addEventListener('change', filterCards);
+        priceFilter.addEventListener('change', filterCards);
+        sortFilter.addEventListener('change', sortCards);
+    </script>
+
+</body>
+</html>
